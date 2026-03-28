@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Bash | Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+            padding: 48px;
+            max-width: 600px;
+            width: 90%;
+            transition: transform 0.2s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 100px;
+            letter-spacing: 0.3px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #1e293b 0%, #2d3a4f 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 32px;
+            border-left: 3px solid #10b981;
+            padding-left: 16px;
+        }
+
+        .info-grid {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            color: #0f172a;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .status-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: #10b981;
+        }
+
+        .endpoints {
+            margin-bottom: 28px;
+        }
+
+        .endpoint {
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'SF Mono', monospace;
+            font-size: 13px;
+        }
+
+        .method {
+            font-weight: 700;
+            color: #10b981;
+            min-width: 45px;
+        }
+
+        .url {
+            color: #334155;
+        }
+
+        .commands {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .command {
+            background: #1e293b;
+            color: #a5f3c3;
+            font-family: 'SF Mono', monospace;
+            font-size: 13px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .command:last-child {
+            margin-bottom: 0;
+        }
+
+        .command-icon {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+            margin-top: 8px;
+        }
+
+        a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="badge">SPRING BOOT</div>
+
+    <h1>Application prête</h1>
+
+    <div class="subtitle">
+        Service opérationnel — l'application répond correctement aux requêtes
+    </div>
+
+    <div class="info-grid">
+        <div class="info-row">
+            <span class="info-label">Statut</span>
+            <div class="status">
+                <div class="status-dot"></div>
+                <span class="status-text">En ligne</span>
+            </div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Port</span>
+            <span class="info-value">8085</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Environnement</span>
+            <span class="info-value">Development</span>
+        </div>
+    </div>
+
+    <div class="endpoints">
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/</span>
+        </div>
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/actuator/health</span>
+        </div>
+    </div>
+
+    <div class="commands">
+        <div class="command">
+            <span class="command-icon">▶</span>
+            <span>./scripts/run.sh</span>
+        </div>
+        <div class="command">
+            <span class="command-icon">📄</span>
+            <span>./scripts/logs.sh</span>
+        </div>
+        <div class="command">
+            <span class="command-icon">⏹️</span>
+            <span>./scripts/stop.sh</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        Spring Boot • Démarrage rapide • Logs intégrés
+    </div>
+</div>
+</body>
+</html>
